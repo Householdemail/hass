@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Lint and test the integration against Home Assistant's own test harness.
+# uv fetches Python 3.13 and the harness, so nothing needs installing first.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+uvx ruff check .
+uvx ruff format --check .
+uv run --no-project --python 3.13 --with-requirements requirements_test.txt pytest "$@"

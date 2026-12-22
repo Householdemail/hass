@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect household.email",
+        "description": "Create an API key in household.email under Integrations, API access. Give it Todos: Read & write to add and tick off todos from Home Assistant, or Read only to just show them.",
+        "data": {
+          "url": "URL",
+          "api_key": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect household.email",
+        "description": "The API key stopped working. It may have expired or been revoked. Create a new one for the same household.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "That API key was not accepted.",
+      "cannot_connect": "Could not reach household.email at that URL.",
+      "no_todos_permission": "That API key has no access to todos. Give it Todos: Read only, or Read & write."
+    },
+    "abort": {
+      "already_configured": "This household is already set up.",
+      "reauth_successful": "Reconnected.",
+      "unique_id_mismatch": "That API key belongs to a different household."
+    }
+  }
+}
